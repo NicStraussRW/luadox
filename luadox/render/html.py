@@ -386,8 +386,7 @@ class HTMLRenderer(Renderer):
         out('<div class="topbar">')
         out('<div class="group one">')
         if self.config.has_section('manual') and self.config.get('manual', 'index', fallback=False):
-            path = '' if (isinstance(topref, ManualRef) and topref.name == 'index') else '../'
-            out('<div class="button description"><a href="{}index.html"><span>{}</span></a></div>'.format(path, hometext))
+            out('<div class="button description"><a href="{}index.html"><span>{}</span></a></div>'.format(root, hometext))
         else:
             out('<div class="description"><span>{}</span></div>'.format(hometext))
         out('</div>')
